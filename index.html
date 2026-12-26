@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陳宣佑 | 個人履歷 Resume</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #0f0c29;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.26) 0%, transparent 55%),
+        linear-gradient(155deg, #0f0c29 0%, #1e1b4b 55%, #17153b 100%);
+      font-family: "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .resume-container {
+      max-width: 1000px;
+      margin: 48px auto 120px auto;
+    }
+
+    .profile-banner {
+      background: linear-gradient(130deg, rgba(49, 46, 129, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: 2.35rem 2.5rem;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
+      color: #0f172a;
+      font-size: 2.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.4);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-card {
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .card-heading {
+      font-weight: 800;
+      color: #312e81;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid #e0e7ff;
+    }
+    .card-heading i { color: #6366f1; }
+
+    .focus-tile {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #6366f1;
+      border-radius: 16px;
+      padding: 1.35rem;
+      height: 100%;
+    }
+    .focus-tile.tile-purple { border-top-color: #8b5cf6; }
+    .focus-tile.tile-blue { border-top-color: #3b82f6; }
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: rgba(99, 102, 241, 0.12);
+      color: #4f46e5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+    .tile-purple .tile-icon { background-color: rgba(139, 92, 246, 0.14); color: #7c3aed; }
+    .tile-blue .tile-icon { background-color: rgba(59, 130, 246, 0.12); color: #2563eb; }
+
+    .stack-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.25rem 0.25rem 0 0;
+    }
+
+    .exp-item {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 3px solid #8b5cf6;
+    }
+    .exp-dot {
+      position: absolute;
+      left: -8px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+    }
+
+    .i18n-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .i18n-toast {
+      background: rgba(23, 21, 59, 0.95);
+      backdrop-filter: blur(12px);
+      color: #ede9fe;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .i18n-toast.show { opacity: 1; transform: translateY(0); }
+    .i18n-pill {
+      background: rgba(23, 21, 59, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 999px;
+      padding: 6px 8px 6px 15px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .i18n-pill .bi-translate { color: #a78bfa; font-size: 1.05rem; margin-right: 6px; }
+    .i18n-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .i18n-btn.active { background-color: #a78bfa; color: #1e1b4b; }
+  </style>
+</head>
+<body>
+
+  <div class="container resume-container">
+    <div class="profile-banner mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+        <div class="avatar-box flex-shrink-0">陳</div>
+        <div class="text-center text-md-start flex-grow-1">
+          <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mb-2">
+            <span class="badge rounded-pill text-dark fw-bold px-3 py-1" style="background-color:#a78bfa;" data-i18n="badge_spec">專長：專業配線作業</span>
+            <span class="badge rounded-pill bg-light text-dark fw-semibold px-3 py-1" data-i18n="badge_school">國立勤益科技大學・資訊工程系</span>
+          </div>
+          <h1 class="fw-bold mb-3" data-i18n="name_value">陳宣佑</h1>
+          <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+            <div class="meta-pill">
+              <i class="bi bi-telephone-fill" style="color:#c4b5fd;"></i>
+              <strong data-i18n="label_phone">電話</strong>：<span>0908355526</span>
+            </div>
+            <div class="meta-pill">
+              <i class="bi bi-envelope-fill" style="color:#c4b5fd;"></i>
+              <strong data-i18n="label_email">郵件</strong>：<span>youc64342@gmail.com</span>
+            </div>
+            <div class="meta-pill">
+              <i class="bi bi-mortarboard-fill" style="color:#c4b5fd;"></i>
+              <span data-i18n="school_dept">國立勤益科技大學 資訊工程系</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h4 class="card-heading">
+        <i class="bi bi-diagram-3-fill"></i>
+        <span data-i18n="sec_core">專業專長、個人亮點與求職動機</span>
+      </h4>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="focus-tile">
+            <div class="tile-icon"><i class="bi bi-plug-fill"></i></div>
+            <h5 class="fw-bold text-dark mb-2" data-i18n="spec_title">核心專長</h5>
+            <p class="small text-secondary lh-lg mb-3" data-i18n="spec_desc">
+              具備紮實的專業配線作業能力，熟悉線材規劃、整線施工、設備配線檢查與現場作業標準，並能結合資工系的邏輯思維，有條理地排查線路與作業問題。
+            </p>
+            <div>
+              <span class="stack-chip" data-i18n="chip_wire">專業配線作業</span>
+              <span class="stack-chip" data-i18n="chip_plan">流程規劃</span>
+              <span class="stack-chip" data-i18n="chip_eff">效率優化</span>
+              <span class="stack-chip" data-i18n="chip_cs">資工邏輯基礎</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="focus-tile tile-purple">
+            <div class="tile-icon"><i class="bi bi-stars"></i></div>
+            <h5 class="fw-bold text-dark mb-2" data-i18n="hl_title">個人亮點</h5>
+            <ul class="small text-secondary lh-base ps-3 mb-0">
+              <li class="mb-2" data-i18n="hl_b1">快速學習與高配合度：面對新任務能迅速掌握要領，積極配合主管安排與團隊調度。</li>
+              <li class="mb-2" data-i18n="hl_b2">從錯誤中成長：在學習與實作過程中遇錯能冷靜檢討、吸取教訓，避免重複失誤。</li>
+              <li class="mb-2" data-i18n="hl_b3">效率意識強：習慣從整體角度規劃步驟，持續尋找更省時、更穩定的作業方式。</li>
+              <li data-i18n="hl_b4">細心與品質紀律：執行配線作業注重整潔、安全與準確度，確保現場運作穩定。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="focus-tile tile-blue">
+            <div class="tile-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+            <h5 class="fw-bold text-dark mb-2" data-i18n="mot_title">求職動機</h5>
+            <p class="small text-secondary lh-lg mb-2" data-i18n="mot_desc">
+              兩年半的科技廠實務歷練讓我確立了追求高效、重視品質的工作態度。我希望能加入貴公司，將累積的專業配線技術、整體規劃思維與快速學習能力發揮在實際職務上。
+            </p>
+            <p class="small text-secondary lh-lg mb-0" data-i18n="mot_desc2">
+              面對未來的技術挑戰，我願意持續配合團隊安排、從每一次經驗中精進自己，朝向更專業、可靠的技術人才邁進。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h4 class="card-heading">
+        <i class="bi bi-briefcase-fill"></i>
+        <span data-i18n="sec_exp">工作經驗</span>
+      </h4>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-1">
+          <h5 class="fw-bold mb-0 text-dark" data-i18n="exp_company">上銀科技（HIWIN）</h5>
+          <span class="badge rounded-pill px-3 py-2" style="background-color:#ede9fe;color:#5b21b6;" data-i18n="exp_tenure">任職 2 年半</span>
+        </div>
+        <ul class="small text-secondary lh-lg mt-2 mb-0 ps-3">
